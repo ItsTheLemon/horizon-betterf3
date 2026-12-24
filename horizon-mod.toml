@@ -1,0 +1,99 @@
+id = "betterf3_port"
+name = "BetterF3"
+version = "20.0.0-horizon.1"
+authors = ["cominixo (original)", "TreyRuffy (original)", "ItsTheLemon (Horizon port)"]
+license = "MIT"
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+namespaces = ["betterf3", "betterf3_cloth"]
+ported_from = { id = "betterf3", version = "20.0.0", license = "MIT", url = "https://github.com/TreyRuffy/BetterF3" }
+description = "Turns the F3 screen into tidy, color coded modules that you can arrange yourself. Unofficial Horizon port of BetterF3 by cominixo and TreyRuffy, https://github.com/TreyRuffy/BetterF3."
+credits = "Original mod: BetterF3 by cominixo and TreyRuffy, https://modrinth.com/mod/betterf3"
+homepage = "https://github.com/ItsTheLemon/horizon-betterf3"
+
+[native]
+game = "26.4.1"
+horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[native.mixin]]
+id = "debug_lines"
+target = "horizon_client::game::debug_lines::Game<'_>::debug_entry_lines"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/debug_lines.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "self" },
+    { name = "framebuffer", ty = "[i32; 2]", value = "framebuffer" },
+]
+
+[[native.mixin]]
+id = "server_debug"
+target = "horizon_client::game::debug_lines::Game<'_>::server_debug_lines"
+kind = "HEAD"
+helper = "src/mixins/server_debug.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "self" },
+    { name = "feet", ty = "[i32; 3]", value = "feet" },
+]
+
+[[native.mixin]]
+id = "hide_chart_lines"
+target = "horizon_client::game::debug_keys::Game<'_>::debug_chart_lines"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/hide_chart_lines.rs"
+
+[[native.mixin]]
+id = "overlay_visible"
+target = "horizon_client::game::debug_keys::Game<'_>::set_debug_overlay"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/overlay_visible.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "visible", ty = "bool", value = "visible" },
+]
+
+[[native.mixin]]
+id = "tick"
+target = "horizon_client::game::debug_keys::Game<'_>::tick_debug_charts"
+kind = "HEAD"
+helper = "src/mixins/tick.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+]
+
+[[native.mixin]]
+id = "debug_key"
+target = "horizon_client::game::debug_keys::Game<'_>::debug_key"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/debug_key.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "key", ty = "KeyCode", value = "key" },
+    { name = "action", ty = "KeyAction", value = "action" },
+]
+
+[[native.mixin]]
+id = "open_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::native_settings_refresh"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/open_config_screen.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "i", ty = "usize", value = "i" },
+]
+
+[[native.mixin]]
+id = "close_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::close_mod_screen"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/close_config_screen.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+]

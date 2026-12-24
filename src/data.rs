@@ -63,6 +63,7 @@ pub struct GameData {
     pub biome: String,
     /// Effective difficulty at the feet, inside the build height.
     pub difficulty: Option<f32>,
+    pub difficulty_line: Option<String>,
     pub day_time: i64,
     /// Used, allocated and maximum bytes, where Horizon reads them.
     pub memory: Option<[u64; 3]>,

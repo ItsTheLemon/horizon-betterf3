@@ -6,7 +6,7 @@ fn debug_lines(game: &Game<'_>, framebuffer: [i32; 2]) -> ::core::ops::ControlFl
         return ::core::ops::ControlFlow::Continue(());
     }
     let settings = &game.settings;
-    let server = game.server_debug(true, false);
+    let server = game.server_debug(true);
     let side = (settings.render_distance * 2 + 1) as usize;
     let range = game.remote.as_ref().map_or(settings.render_distance, |r| r.view_distance);
     let cache = (2 * (range.max(2) + 3) + 1) as usize;
@@ -31,10 +31,8 @@ fn debug_lines(game: &Game<'_>, framebuffer: [i32; 2]) -> ::core::ops::ControlFl
         chunk_cache: cache * cache,
         loaded_chunks: game.world.chunks.len(),
         forced_chunks: game.streaming.forced.len(),
-        server_chunks_line: server.as_ref().and_then(|s| s.chunks.as_ref()).map(|(loaded, rest)| format!("Chunks[S] W: {loaded} E: {rest}")),
-        spawn_line: server.as_ref().and_then(|s| s.spawn_counts).map(|(chunks, counts)| {
-            counts.iter().fold(chunks.to_string(), |line, n| format!("{line},{n}"))
-        }),
+        server_chunks_line: server.as_ref().and_then(|s| s.chunks.clone()),
+        spawn_line: server.as_ref().and_then(|s| s.spawn_counts.clone()),
         entities_rendered: game.rendered_mobs.get(),
         entities_total: game.debug_entity_count(),
         particles: game.particles.len(),
@@ -55,7 +53,7 @@ fn debug_lines(game: &Game<'_>, framebuffer: [i32; 2]) -> ::core::ops::ControlFl
         memory: horizon_client::debug_overlay::ProcessMemory::read().map(|m| [m.used, m.allocated, m.max]),
         framebuffer,
         gpu_utilization: game.gpu_utilization,
-        target_entity: game.debug_crosshair_entity().map(|(kind, _)| kind),
+        target_entity: game.crosshair_entity_type(),
         ..GameData::default()
     };
     if let Some(r) = game.renderer.as_ref() {
@@ -89,8 +87,9 @@ fn debug_lines(game: &Game<'_>, framebuffer: [i32; 2]) -> ::core::ops::ControlFl
             {
                 g.biome = biome.name.to_string();
             }
+            g.difficulty_line = server.as_ref().and_then(|s| s.difficulty.clone());
             g.difficulty = if game.integrated.is_some() {
-                server.as_ref().and_then(|s| s.difficulty)
+                g.difficulty_line.as_deref().and_then(|l| l.split_whitespace().nth(2)?.parse().ok())
             } else {
                 Some(game.local_difficulty([f64::from(x), f64::from(y), f64::from(z)]).effective)
             };

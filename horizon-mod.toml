@@ -1,6 +1,6 @@
 id = "betterf3_port"
 name = "BetterF3"
-version = "20.0.0-horizon.2"
+version = "20.0.0-26.3-horizon.2"
 authors = ["cominixo (original)", "TreyRuffy (original)", "ItsTheLemon (Horizon port)"]
 license = "MIT"
 api = "0.2"

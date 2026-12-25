@@ -14,6 +14,7 @@ A port of the Fabric mod [BetterF3](https://modrinth.com/mod/betterf3) by **comi
 
 | Minecraft | Made for | Release | File |
 | --- | --- | --- | --- |
+| **26.4.1** | Horizon Nightly 2026-12-25 (`0342a42`) | [20.0.0-horizon.3](https://github.com/ItsTheLemon/horizon-betterf3/releases/tag/v20.0.0-horizon.3) | [betterf3_port-20.0.0-horizon.3.hmod](https://github.com/ItsTheLemon/horizon-betterf3/releases/download/v20.0.0-horizon.3/betterf3_port-20.0.0-horizon.3.hmod) |
 | **26.4.1** | Horizon Nightly 2026-12-24 (`ee172b7`) | [20.0.0-horizon.2](https://github.com/ItsTheLemon/horizon-betterf3/releases/tag/v20.0.0-horizon.2) | [betterf3_port-20.0.0-horizon.2.hmod](https://github.com/ItsTheLemon/horizon-betterf3/releases/download/v20.0.0-horizon.2/betterf3_port-20.0.0-horizon.2.hmod) |
 | **26.3** | Horizon Nightly 2026-12-20 (`c666da0`) | [20.0.0-26.3-horizon.2](https://github.com/ItsTheLemon/horizon-betterf3/releases/tag/v20.0.0-26.3-horizon.2) | [betterf3_port-20.0.0-26.3-horizon.2.hmod](https://github.com/ItsTheLemon/horizon-betterf3/releases/download/v20.0.0-26.3-horizon.2/betterf3_port-20.0.0-26.3-horizon.2.hmod) |
 

@@ -28,7 +28,7 @@ use mod_api::{
 use crate::modules::{Line, Snapshot};
 
 pub const MOD_ID: &str = "betterf3_port";
-const VERSION: &str = "20.0.0-horizon.1";
+const VERSION: &str = "20.0.0-horizon.2";
 
 /// `DebugRenderer`: the text colour and the line height.
 const TEXT_COLOR: u32 = 0xFFE0_E0E0;

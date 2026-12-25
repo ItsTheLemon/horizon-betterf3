@@ -8,7 +8,7 @@ A port of the Fabric mod [BetterF3](https://modrinth.com/mod/betterf3) by **comi
 
 **This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed under [Differences from the Fabric mod](#differences-from-the-fabric-mod).
 
-![F3 with BetterF3](screenshots/f3.jpg)
+![Pressing F3 without and with the mod](screenshots/compare.gif)
 
 ## Download
 
@@ -48,8 +48,11 @@ BetterF3 sorts it into blocks such as Coordinates, Location, Entities and System
 
 Taken in game with this port, on Minecraft 26.4.1.
 
-![Changing the left column](screenshots/modules.jpg)
-*Changing the left column*
+![F3 with BetterF3: colored and sorted](screenshots/f3.jpg)
+*F3 with BetterF3: colored and sorted*
+
+![Choose what the left column shows](screenshots/modules.jpg)
+*Choose what the left column shows*
 
 ![The menu on F3 + M](screenshots/menu.jpg)
 *The menu on F3 + M*
